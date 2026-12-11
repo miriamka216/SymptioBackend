@@ -1,10 +1,12 @@
-"""Infrastructure probes. No domain endpoints or authentication in Patch 00."""
+"""Infrastructure probes and shared API application factory."""
 import os
 from collections.abc import Callable
 
 import httpx
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
+
+from shared.api import install_api_contracts
 
 Probe = Callable[[], bool]
 
@@ -47,7 +49,8 @@ def downstream_ready(url: str) -> bool:
 
 
 def create_app(name: str, probes: dict[str, Probe]) -> FastAPI:
-    app = FastAPI(title=f"Evalvo | {name}", version="0.1.0")
+    app = FastAPI(title=f"Evalvo | {name}", version="0.2.0")
+    install_api_contracts(app)
 
     @app.get("/healthz", tags=["Infrastructure"])
     def healthz():

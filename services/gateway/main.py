@@ -14,3 +14,7 @@ app = create_app(
         for service in SERVICES
     },
 )
+
+from shared.gateway import install_gateway
+
+install_gateway(app)
