@@ -1,5 +1,13 @@
 spring:
   application:
     name: model-service
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+  http:
+    serviceclient:
+      runtime:  # settings for the "runtime" group from @ImportHttpServices
+        base-url: http://runtime-service:8083
+        connect-timeout: 2s
+        read-timeout: 5s
 server:
   port: 8082
