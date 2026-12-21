@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: runtime-service
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+server:
+  port: 8083
+evalvo:
+  device-id: local_device  # the one real device
+  disk-path: /  # free space is read here
