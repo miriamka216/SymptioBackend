@@ -2,12 +2,17 @@ spring:
   application:
     name: gateway
   jackson:
-    property-naming-strategy: SNAKE_CASE  # JSON uses snake_case instead of Java's camelCase
+    property-naming-strategy: SNAKE_CASE
   cloud:
     gateway:
       server:
         webmvc:
           routes:
+            # agent-service must be before model-service, because model-service takes all other /api/v1 paths
+            - id: agent-service
+              uri: http://agent-service:8084
+              predicates:
+                - Path=/api/v1/agents,/api/v1/agents/**
             - id: model-service
               uri: http://model-service:8082
               predicates:
