@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: agent-service
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+  datasource:
+    url: jdbc:postgresql://agent-db:5432/agent_db
+    username: agent_service
+    password: evalvo_dev
+  jpa:
+    hibernate:
+      ddl-auto: update  # creates the agents table on first start
+    open-in-view: false
+server:
+  port: 8084

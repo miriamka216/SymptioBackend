@@ -25,5 +25,6 @@
         <module>services/gateway</module>
         <module>services/model-service</module>
         <module>services/runtime-service</module>
+        <module>services/agent-service</module>
     </modules>
 </project>
