@@ -33,6 +33,7 @@ jobs:
       - run: python tests/smoke_compose.py
       - run: docker compose exec -T gateway python - < tests/smoke_gateway.py
       - run: docker compose exec -T model-service python - < tests/smoke_storage.py
+      - run: docker compose exec -T file-service python - < tests/smoke_files.py
       - if: failure()
         run: docker compose logs --no-color --tail=100
       - if: always()

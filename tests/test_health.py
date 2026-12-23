@@ -11,7 +11,8 @@ SERVICES = ("gateway", "model-service", "file-service", "training-service", "pro
 
 
 @pytest.mark.parametrize("service", SERVICES)
-def test_service_liveness(service):
+def test_service_liveness(service, monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "services" / service))
     app = runpy.run_path(str(ROOT / "services" / service / "main.py"))["app"]
     with TestClient(app) as client:
         assert client.get("/healthz").json() == {"service": service, "status": "ok"}
